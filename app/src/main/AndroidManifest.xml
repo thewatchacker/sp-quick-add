@@ -32,6 +32,10 @@
             <intent-filter>
                 <action android:name="android.service.quicksettings.action.QS_TILE_PREFERENCES" />
             </intent-filter>
+            <!-- Long-pressing the launcher icon: Speak a task, Type a task, Settings. -->
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
         </activity>
 
         <!-- The add-task box. Its own empty task affinity keeps it out of the
@@ -56,5 +60,19 @@
                 <action android:name="android.service.quicksettings.action.QS_TILE" />
             </intent-filter>
         </service>
+
+        <!-- The 1x1 home-screen widget. Exported only because the home screen delivers
+             widget updates by broadcast; it carries no data and opens only this app. -->
+        <receiver
+            android:name=".QuickAddWidget"
+            android:exported="true"
+            android:label="@string/widget_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/quick_add_widget_info" />
+        </receiver>
     </application>
 </manifest>

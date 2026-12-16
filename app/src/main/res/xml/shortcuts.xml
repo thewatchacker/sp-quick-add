@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Long-press shortcuts on the launcher icon; each can be dragged to the home screen as
+     an icon of its own. Speak and Type open the add-task box with CaptureStart's extra;
+     Settings is the launcher screen itself, kept here so it stays one long-press away. -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_speak"
+        android:shortcutId="speak"
+        android:shortcutShortLabel="@string/shortcut_speak">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="io.github.thewatchacker.spquickadd.CaptureActivity"
+            android:targetPackage="io.github.thewatchacker.spquickadd">
+            <extra
+                android:name="io.github.thewatchacker.spquickadd.START"
+                android:value="voice" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_type"
+        android:shortcutId="type"
+        android:shortcutShortLabel="@string/shortcut_type">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="io.github.thewatchacker.spquickadd.CaptureActivity"
+            android:targetPackage="io.github.thewatchacker.spquickadd">
+            <extra
+                android:name="io.github.thewatchacker.spquickadd.START"
+                android:value="type" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_settings"
+        android:shortcutId="settings"
+        android:shortcutShortLabel="@string/shortcut_settings">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="io.github.thewatchacker.spquickadd.SettingsActivity"
+            android:targetPackage="io.github.thewatchacker.spquickadd" />
+    </shortcut>
+</shortcuts>

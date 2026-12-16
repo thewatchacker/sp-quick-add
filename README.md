@@ -20,6 +20,17 @@ used with its maintainer's okay.
 
 Updates install the same way, over the top, and keep your settings.
 
+## Other ways in
+
+- **Long-press the app icon** for **Speak a task**, **Type a task** and
+  **Settings**. Drag any of them onto the home screen for a one-tap icon.
+- **Widget:** add the 1×1 **SP Quick Add** widget from your home screen's
+  widget list. One tap opens the box already listening.
+
+Speak a task and the widget always start with voice, and Type a task never
+does, whatever the "Start with voice" setting says. The setting still
+decides whether a spoken task waits for **Add**.
+
 ## How it works
 
 The app builds Super Productivity's documented `create-task` link

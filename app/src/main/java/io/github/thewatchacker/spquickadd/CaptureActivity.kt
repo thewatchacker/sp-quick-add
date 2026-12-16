@@ -13,7 +13,8 @@ import android.widget.EditText
 import android.widget.Toast
 
 /**
- * The add-task box: a dialog over a transparent activity. With "start with voice" on, the
+ * The add-task box: a dialog over a transparent activity. With "start with voice" on, or
+ * when opened by the "Speak a task" shortcut or the widget (CaptureStart), the
  * speech recognizer opens straight away and what it hears lands in the box, so it can be
  * corrected before it is sent, unless "add as soon as I stop speaking" is on, which sends
  * it unchecked. Sending hands the link to Super Productivity and closes.
@@ -59,7 +60,8 @@ class CaptureActivity : Activity() {
         dialog.show()
         input.requestFocus()
 
-        if (savedInstanceState == null && canListen && Settings(this).startWithVoice) listen()
+        val start = intent.getStringExtra(CaptureStart.EXTRA)
+        if (savedInstanceState == null && CaptureStart.shouldListen(start, Settings(this).startWithVoice, canListen)) listen()
     }
 
     private fun listen() {
