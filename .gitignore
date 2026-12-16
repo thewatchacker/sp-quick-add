@@ -1,0 +1,24 @@
+# Gradle and Android build output
+.gradle/
+build/
+/local.properties
+/captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+
+# IDE
+.idea/
+*.iml
+.kotlin/
+
+# Signing keys never belong in the repo
+*.jks
+*.keystore
+keystore.properties
+
+# OS
+.DS_Store
+desktop.ini
+Thumbs.db

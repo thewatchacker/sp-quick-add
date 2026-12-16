@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Super Productivity's launcher blue, so the two icons read as a pair.
+         The shape on it is this app's own; if the maintainer would rather the colour
+         were not shared, this one line changes it. -->
+    <color name="ic_launcher_background">#0B77D2</color>
+</resources>

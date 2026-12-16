@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The launcher icon's speech bubble at tile size: the same 68 x 56 shape, scaled to
+     20dp wide and centred in 24dp. Quick Settings tints it, so the colour is irrelevant;
+     the plus is a hole (evenOdd) so it shows through in either tile state. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <group
+        android:scaleX="0.29411765"
+        android:scaleY="0.29411765"
+        android:translateX="2"
+        android:translateY="3.7647059">
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:fillType="evenOdd"
+            android:pathData="M8,0 H60 A8,8 0 0 1 68,8 V36 A8,8 0 0 1 60,44 H28 L14,56 V44 H8 A8,8 0 0 1 0,36 V8 A8,8 0 0 1 8,0 Z M30,9.5 H38 V18 H46.5 V26 H38 V34.5 H30 V26 H21.5 V18 H30 Z" />
+    </group>
+</vector>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SP Quick Add</string>
+    <string name="tile_label">Add task</string>
+
+    <!-- Super Productivity's own wording: "Add task to {{title}}" on its boards,
+         "New task" and "Task title" in its Android quick-add dialog. -->
+    <string name="capture_title_inbox">Add task to Inbox</string>
+    <string name="capture_title">New task</string>
+    <string name="capture_hint">Task title</string>
+    <string name="capture_add">Add</string>
+    <string name="capture_speak">Speak</string>
+    <string name="capture_empty">Type or say a task first</string>
+    <string name="speech_prompt">Say the task</string>
+    <string name="speech_unavailable">No speech recognizer on this phone</string>
+    <string name="sp_missing">Super Productivity isn\'t installed</string>
+
+    <!-- Shown only when something is wrong, with the fix, as Super Productivity's own status lines do. -->
+    <string name="status_sp_missing">Super Productivity isn\'t installed. Install it, then come back here.</string>
+    <string name="status_voice_missing">No speech recognizer on this phone, so voice is off. Typing still works.</string>
+
+    <string name="section_tile">Quick Settings tile</string>
+    <string name="section_voice">Voice</string>
+    <string name="section_about">About</string>
+
+    <string name="voice_switch">Start with voice</string>
+    <string name="voice_switch_summary">Tapping the tile starts listening right away. You can correct what it heard before adding.</string>
+
+    <string name="auto_add_switch">Add spoken tasks without confirming</string>
+    <string name="auto_add_switch_summary">Saves what it heard right away, with no chance to correct it.</string>
+
+    <string name="project_label">Default project</string>
+    <string name="project_inbox">Inbox</string>
+    <string name="project_other">Another project</string>
+    <string name="project_id_hint">Project ID</string>
+
+    <string name="add_tile">Add tile to Quick Settings</string>
+    <string name="try_it">Add a task now</string>
+    <string name="tile_added">Tile added</string>
+    <string name="tile_already_added">The tile is already in Quick Settings</string>
+    <string name="tile_add_failed">Couldn\'t add the tile. Add it by editing Quick Settings.</string>
+
+    <string name="about">Unofficial companion app, not affiliated with Super Productivity. It has no internet access and sends tasks only to Super Productivity on this phone.</string>
+</resources>
