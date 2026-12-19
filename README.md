@@ -31,6 +31,33 @@ Speak a task and the widget always start with voice, and Type a task never
 does, whatever the "Start with voice" setting says. The setting still
 decides whether a spoken task waits for **Add**.
 
+## Sending tasks to a project
+
+Tasks go to the Inbox unless you choose **Another project** in Settings and
+enter that project's ID. Super Productivity doesn't show IDs anywhere in its
+interface, so here is where to find one:
+
+- **In a browser:** open the web app at
+  [app.super-productivity.com](https://app.super-productivity.com) with your
+  data synced, and click the project under **Projects** in the sidebar. The
+  address bar then ends in `#/project/<ID>/tasks`. The ID is the part between
+  `/project/` and `/tasks`.
+- **From the Local REST API**, if you already use it on the desktop app:
+  `GET /projects` lists each project's `id` with its `title`. It needs the
+  API's access token, so it won't open in a plain browser tab.
+
+Things that trip people up:
+
+- **It must be a project, not a tag.** If the address reads `#/tag/…`, you
+  opened a tag. Super Productivity can't put a task "in" a tag this way, and
+  it shows an error instead of adding the task.
+- **Copy and paste the ID rather than retyping it.** IDs are case-sensitive,
+  and a lowercase `l` and a capital `I` look the same in many fonts.
+- The ID is the same on every device you sync, so one found on a computer
+  works on the phone.
+- If the project is later deleted, tasks stop arriving and Super Productivity
+  shows an error. Switch back to **Inbox**, or enter the new project's ID.
+
 ## How it works
 
 The app builds Super Productivity's documented `create-task` link
