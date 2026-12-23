@@ -41,39 +41,27 @@
 
         <TextView
             style="@style/SectionHeading"
-            android:labelFor="@+id/project_choice"
-            android:text="@string/project_label" />
+            android:text="@string/section_projects" />
 
-        <RadioGroup
-            android:id="@+id/project_choice"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content">
-
-            <RadioButton
-                android:id="@+id/project_inbox"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:minHeight="48dp"
-                android:text="@string/project_inbox" />
-
-            <RadioButton
-                android:id="@+id/project_other"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:minHeight="48dp"
-                android:text="@string/project_other" />
-        </RadioGroup>
-
-        <EditText
-            android:id="@+id/project_input"
+        <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="32dp"
-            android:hint="@string/project_id_hint"
-            android:importantForAutofill="no"
-            android:inputType="text"
-            android:singleLine="true"
-            android:visibility="gone" />
+            android:text="@string/projects_summary"
+            android:textAppearance="?android:attr/textAppearanceSmall" />
+
+        <!-- One row per project, filled in by SettingsActivity: the radio button marks the
+             default, Edit changes it, Pin puts an "Add to <project>" icon on the home screen. -->
+        <LinearLayout
+            android:id="@+id/project_list"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+
+        <Button
+            android:id="@+id/add_project"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/add_project" />
 
         <TextView
             style="@style/SectionHeading"

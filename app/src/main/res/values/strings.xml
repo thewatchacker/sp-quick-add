@@ -4,10 +4,10 @@
     <string name="tile_label">Add task</string>
 
     <!-- Super Productivity's own wording: "Add task to {{title}}" on its boards,
-         "New task" and "Task title" in its Android quick-add dialog. -->
-    <string name="capture_title_inbox">Add task to Inbox</string>
-    <string name="capture_title">New task</string>
+         "Task title" in its Android quick-add dialog. The name is the one given here. -->
+    <string name="capture_title_project">Add task to %1$s</string>
     <string name="capture_hint">Task title</string>
+    <string name="capture_project">Project</string>
     <string name="capture_add">Add</string>
     <string name="capture_speak">Speak</string>
     <string name="capture_empty">Type or say a task first</string>
@@ -29,10 +29,24 @@
     <string name="auto_add_switch">Add spoken tasks without confirming</string>
     <string name="auto_add_switch_summary">Saves what it heard right away, with no chance to correct it.</string>
 
-    <string name="project_label">Default project</string>
-    <string name="project_inbox">Inbox</string>
-    <string name="project_other">Another project</string>
-    <string name="project_id_hint">Project ID</string>
+    <string name="section_projects">Projects</string>
+    <string name="projects_summary">Tasks go to the marked project. Add your others to choose one in the add box, or pin one to the home screen. Super Productivity can\'t share its project list, so each is added here once.</string>
+    <string name="add_project">Add a project</string>
+    <string name="edit_project">Edit project</string>
+    <string name="project_edit">Edit</string>
+    <string name="project_pin">Pin</string>
+    <string name="project_edit_for">Edit %1$s</string>
+    <string name="project_pin_for">Pin Add to %1$s to the home screen</string>
+    <string name="project_name_hint">Name</string>
+    <string name="project_id_hint">Project ID or address</string>
+    <string name="project_id_help">Super Productivity doesn\'t show project IDs. Open the project in the web app and paste the whole address here. More help: https://github.com/thewatchacker/sp-quick-add#sending-tasks-to-a-project</string>
+    <string name="project_save">Save</string>
+    <string name="project_remove">Remove</string>
+    <string name="project_id_empty">Paste the project\'s ID or address</string>
+    <string name="project_id_is_tag">That\'s a tag, not a project. Open the project under Projects instead.</string>
+    <string name="project_id_not_recognized">That isn\'t a project ID or a project\'s address</string>
+    <string name="project_id_taken">That project is already in the list</string>
+    <string name="pin_unsupported">This home screen can\'t pin shortcuts</string>
 
     <string name="add_tile">Add tile to Quick Settings</string>
     <string name="try_it">Add a task now</string>
@@ -44,6 +58,8 @@
     <string name="shortcut_speak">Speak a task</string>
     <string name="shortcut_type">Type a task</string>
     <string name="shortcut_settings">Settings</string>
+    <string name="shortcut_project">Add to %1$s</string>
+    <string name="shortcut_project_removed">This project was removed from SP Quick Add</string>
     <string name="widget_label">Speak a task</string>
     <string name="widget_description">One tap to add a task to Super Productivity by voice</string>
 

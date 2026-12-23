@@ -8,8 +8,12 @@ import android.net.Uri
 import android.os.Bundle
 import android.speech.RecognizerIntent
 import android.view.KeyEvent
+import android.view.View
 import android.view.inputmethod.EditorInfo
+import android.widget.AdapterView
+import android.widget.ArrayAdapter
 import android.widget.EditText
+import android.widget.Spinner
 import android.widget.Toast
 
 /**
@@ -17,16 +21,25 @@ import android.widget.Toast
  * when opened by the "Speak a task" shortcut or the widget (CaptureStart), the
  * speech recognizer opens straight away and what it hears lands in the box, so it can be
  * corrected before it is sent, unless "add as soon as I stop speaking" is on, which sends
- * it unchecked. Sending hands the link to Super Productivity and closes.
+ * it unchecked. With projects besides the Inbox, a dropdown picks where this one task
+ * goes; it starts on the project a home-screen shortcut asked for, or else the default.
+ * Sending hands the link to Super Productivity and closes.
  */
 class CaptureActivity : Activity() {
 
     private lateinit var input: EditText
     private lateinit var dialog: AlertDialog
+    private lateinit var projects: List<Project>
+    private lateinit var project: Project
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val canListen = Device.canRecognizeSpeech(this)
+        val settings = Settings(this)
+        projects = settings.projects
+        val requested = savedInstanceState?.getString(STATE_PROJECT)
+            ?: intent.getStringExtra(ProjectShortcuts.EXTRA_PROJECT)
+        project = Projects.initial(requested, settings.defaultProjectId, projects)
 
         val view = layoutInflater.inflate(R.layout.capture, null)
         input = view.findViewById(R.id.task_input)
@@ -41,8 +54,7 @@ class CaptureActivity : Activity() {
         }
 
         val builder = AlertDialog.Builder(this)
-            // Only the Inbox has a name the app knows; another project is just an ID.
-            .setTitle(if (Settings(this).isInbox) R.string.capture_title_inbox else R.string.capture_title)
+            .setTitle(title(project))
             .setView(view)
             .setPositiveButton(R.string.capture_add, null)
             .setNegativeButton(android.R.string.cancel, null)
@@ -50,6 +62,7 @@ class CaptureActivity : Activity() {
         if (canListen) builder.setNeutralButton(R.string.capture_speak, null)
 
         dialog = builder.create()
+        setUpPicker(view.findViewById(R.id.project_picker))
         // A stray tap outside should not throw away a dictated task; Cancel and Back still close.
         dialog.setCanceledOnTouchOutside(false)
         dialog.setOnShowListener {
@@ -61,7 +74,31 @@ class CaptureActivity : Activity() {
         input.requestFocus()
 
         val start = intent.getStringExtra(CaptureStart.EXTRA)
-        if (savedInstanceState == null && CaptureStart.shouldListen(start, Settings(this).startWithVoice, canListen)) listen()
+        if (savedInstanceState == null && CaptureStart.shouldListen(start, settings.startWithVoice, canListen)) listen()
+    }
+
+    // Kept across a rotation, so a changed choice is not reset to the default.
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putString(STATE_PROJECT, project.id)
+    }
+
+    private fun title(project: Project): String = getString(R.string.capture_title_project, project.name)
+
+    private fun setUpPicker(picker: Spinner) {
+        if (projects.size < 2) return // only the Inbox: the box stays as it always was
+        picker.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, projects.map { it.name })
+            .apply { setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item) }
+        picker.setSelection(projects.indexOf(project))
+        picker.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+            override fun onItemSelected(parent: AdapterView<*>, view: View?, position: Int, id: Long) {
+                project = projects[position]
+                dialog.setTitle(title(project))
+            }
+
+            override fun onNothingSelected(parent: AdapterView<*>) = Unit
+        }
+        picker.visibility = View.VISIBLE
     }
 
     private fun listen() {
@@ -91,7 +128,7 @@ class CaptureActivity : Activity() {
     }
 
     private fun send() {
-        val link = TaskLink.build(input.text.toString(), Settings(this).projectId)
+        val link = TaskLink.build(input.text.toString(), project.id)
         if (link == null) {
             input.error = getString(R.string.capture_empty)
             return
@@ -108,5 +145,6 @@ class CaptureActivity : Activity() {
 
     private companion object {
         const val REQUEST_SPEECH = 1
+        const val STATE_PROJECT = "project"
     }
 }

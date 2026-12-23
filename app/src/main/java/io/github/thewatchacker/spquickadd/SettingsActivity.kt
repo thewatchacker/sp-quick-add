@@ -1,6 +1,7 @@
 package io.github.thewatchacker.spquickadd
 
 import android.app.Activity
+import android.app.AlertDialog
 import android.app.StatusBarManager
 import android.content.ComponentName
 import android.content.Intent
@@ -10,7 +11,8 @@ import android.view.View
 import android.view.WindowInsets
 import android.widget.Button
 import android.widget.EditText
-import android.widget.RadioGroup
+import android.widget.LinearLayout
+import android.widget.RadioButton
 import android.widget.Switch
 import android.widget.TextView
 import android.widget.Toast
@@ -19,8 +21,7 @@ import android.widget.Toast
 class SettingsActivity : Activity() {
 
     private lateinit var settings: Settings
-    private lateinit var projectInput: EditText
-    private lateinit var projectChoice: RadioGroup
+    private lateinit var projectList: LinearLayout
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -38,17 +39,12 @@ class SettingsActivity : Activity() {
             setOnCheckedChangeListener { _, checked -> settings.addAfterVoice = checked }
         }
 
-        projectInput = findViewById(R.id.project_input)
-        projectChoice = findViewById(R.id.project_choice)
-        if (!settings.isInbox) projectInput.setText(settings.projectId)
-        projectChoice.setOnCheckedChangeListener { _, checkedId ->
-            projectInput.visibility = if (checkedId == R.id.project_other) View.VISIBLE else View.GONE
-        }
-        projectChoice.check(if (settings.isInbox) R.id.project_inbox else R.id.project_other)
+        projectList = findViewById(R.id.project_list)
+        showProjects()
+        findViewById<Button>(R.id.add_project).setOnClickListener { editProject(null) }
 
         findViewById<Button>(R.id.add_tile).setOnClickListener { requestTile() }
         findViewById<Button>(R.id.try_it).setOnClickListener {
-            saveProject()
             startActivity(Intent(this, CaptureActivity::class.java))
         }
     }
@@ -65,17 +61,99 @@ class SettingsActivity : Activity() {
         findViewById<Switch>(R.id.auto_add_switch).isEnabled = canListen
     }
 
-    override fun onPause() {
-        super.onPause()
-        saveProject()
+    /** One row per project: default marker and name, then Edit (not for the Inbox) and Pin. */
+    private fun showProjects() {
+        projectList.removeAllViews()
+        val defaultId = settings.defaultProjectId
+        for (project in settings.projects) {
+            val row = layoutInflater.inflate(R.layout.project_row, projectList, false)
+            row.findViewById<RadioButton>(R.id.project_default).apply {
+                text = project.name
+                isChecked = project.id == defaultId
+                setOnClickListener {
+                    settings.defaultProjectId = project.id
+                    showProjects()
+                }
+            }
+            row.findViewById<Button>(R.id.project_edit).apply {
+                visibility = if (project.isInbox) View.GONE else View.VISIBLE
+                contentDescription = getString(R.string.project_edit_for, project.name)
+                setOnClickListener { editProject(project) }
+            }
+            row.findViewById<Button>(R.id.project_pin).apply {
+                contentDescription = getString(R.string.project_pin_for, project.name)
+                setOnClickListener { pin(project) }
+            }
+            projectList.addView(row)
+        }
     }
 
-    // "Another project" with no ID typed falls back to the Inbox (see Settings.projectId).
-    private fun saveProject() {
-        settings.projectId = if (projectChoice.checkedRadioButtonId == R.id.project_other) {
-            projectInput.text.toString()
-        } else {
-            TaskLink.INBOX_PROJECT_ID
+    /** Adds a project ([existing] null) or edits one; Remove is offered only when editing. */
+    private fun editProject(existing: Project?) {
+        val view = layoutInflater.inflate(R.layout.project_edit, null)
+        val nameInput = view.findViewById<EditText>(R.id.project_name)
+        val idInput = view.findViewById<EditText>(R.id.project_id)
+        if (existing != null) {
+            nameInput.setText(existing.name)
+            idInput.setText(existing.id)
+        }
+        val builder = AlertDialog.Builder(this)
+            .setTitle(if (existing == null) R.string.add_project else R.string.edit_project)
+            .setView(view)
+            .setPositiveButton(R.string.project_save, null)
+            .setNegativeButton(android.R.string.cancel, null)
+        if (existing != null) builder.setNeutralButton(R.string.project_remove) { _, _ -> removeProject(existing) }
+        val dialog = builder.create()
+        dialog.setOnShowListener {
+            // Set here so a refused ID keeps the dialog open with the reason shown.
+            dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+                val id = when (val result = ProjectAddress.parse(idInput.text.toString())) {
+                    is ProjectAddress.Result.Id -> result.id
+                    ProjectAddress.Result.Tag -> return@setOnClickListener idInput.refuse(R.string.project_id_is_tag)
+                    ProjectAddress.Result.Empty -> return@setOnClickListener idInput.refuse(R.string.project_id_empty)
+                    ProjectAddress.Result.NotRecognized ->
+                        return@setOnClickListener idInput.refuse(R.string.project_id_not_recognized)
+                }
+                val others = settings.projects.filter { it.id != existing?.id }
+                if (others.any { it.id == id }) return@setOnClickListener idInput.refuse(R.string.project_id_taken)
+                saveProject(existing, Project(id, nameInput.text.toString().trim().ifEmpty { id }))
+                dialog.dismiss()
+            }
+        }
+        dialog.show()
+    }
+
+    private fun EditText.refuse(message: Int) {
+        error = getString(message)
+        requestFocus()
+    }
+
+    private fun saveProject(old: Project?, new: Project) {
+        // Read before the list changes: once the old ID is gone the default reads as the Inbox.
+        val wasDefault = old != null && settings.defaultProjectId == old.id
+        val list = settings.projects.toMutableList()
+        val index = if (old == null) -1 else list.indexOfFirst { it.id == old.id }
+        if (index >= 0) list[index] = new else list.add(new)
+        settings.projects = list
+        if (old != null && old.id != new.id) {
+            ProjectShortcuts.disable(this, old.id) // icons for the old ID would now go nowhere
+            if (wasDefault) settings.defaultProjectId = new.id
+        }
+        ProjectShortcuts.enable(this, new.id) // back under an ID it had before
+        ProjectShortcuts.update(this, new)
+        showProjects()
+    }
+
+    private fun removeProject(project: Project) {
+        if (settings.defaultProjectId == project.id) settings.defaultProjectId = TaskLink.INBOX_PROJECT_ID
+        settings.projects = settings.projects.filter { it.id != project.id }
+        ProjectShortcuts.disable(this, project.id)
+        showProjects()
+    }
+
+    private fun pin(project: Project) {
+        if (!ProjectShortcuts.canPin(this) || !ProjectShortcuts.requestPin(this, project)) {
+            Toast.makeText(this, R.string.pin_unsupported, Toast.LENGTH_LONG).show()
         }
     }
 

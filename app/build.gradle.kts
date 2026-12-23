@@ -13,15 +13,28 @@ android {
         applicationId = "io.github.thewatchacker.spquickadd"
         minSdk = 34
         targetSdk = 36
-        versionCode = 2
-        versionName = "0.2.0"
+        versionCode = 3
+        versionName = "0.3.0"
     }
 
     // Release signing comes only from the environment (the maintainer's local build
     // script sets these), so no key or password is ever in the repository.
     // Without them a release build is left unsigned.
     val releaseKey = System.getenv("SPQA_KEYSTORE")
+    // The travel copy's own key (record D18; certificate SHA-256 4bd97747…d992), so
+    // each travel build installs over the last. GitHub Actions writes it from the
+    // repository's secrets; it is never committed. Without it a travel build falls back to the machine's debug key, and
+    // the phone refuses it as an update.
+    val travelKey = System.getenv("TRAVEL_KEYSTORE")
     signingConfigs {
+        if (travelKey != null) {
+            create("travel") {
+                storeFile = file(travelKey)
+                storePassword = System.getenv("TRAVEL_KEYSTORE_PASSWORD")
+                keyAlias = "travel"
+                keyPassword = System.getenv("TRAVEL_KEYSTORE_PASSWORD")
+            }
+        }
         if (releaseKey != null) {
             create("release") {
                 storeFile = file(releaseKey)
@@ -33,6 +46,18 @@ android {
     }
 
     buildTypes {
+        // "SP Quick Add Debug": a test copy with its own package, so it installs next to
+        // the real app and never touches it, for testing changes and public previews
+        // before a release (`assembleTravel`, built in GitHub Actions). Its names,
+        // launcher colour and long-press shortcuts, which must name this package, are
+        // in src/travel/res. Not debuggable, since previews go to other people's phones.
+        create("travel") {
+            initWith(getByName("debug"))
+            isDebuggable = false
+            applicationIdSuffix = ".debug"
+            versionNameSuffix = "-debug"
+            if (travelKey != null) signingConfig = signingConfigs.getByName("travel")
+        }
         release {
             if (releaseKey != null) signingConfig = signingConfigs.getByName("release")
             isMinifyEnabled = true

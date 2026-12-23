@@ -22,3 +22,6 @@ keystore.properties
 .DS_Store
 desktop.ini
 Thumbs.db
+
+# The travel copy's key (record D18) never belongs in the repo
+/travel-signing/

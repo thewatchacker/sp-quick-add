@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The travel copy's names, so its icon, tile and widget can't be mistaken for the
+     real app's. Everything else comes from src/main. -->
+<resources>
+    <string name="app_name">SP Quick Add Debug</string>
+    <string name="tile_label">Add task (Debug)</string>
+    <string name="widget_label">Speak a task (Debug)</string>
+</resources>

@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:orientation="vertical"
     android:paddingHorizontal="20dp"
     android:paddingTop="8dp">
 
@@ -14,4 +15,15 @@
         android:importantForAutofill="no"
         android:inputType="textCapSentences|textAutoCorrect"
         android:maxLines="4" />
-</FrameLayout>
+
+    <!-- Shown only when the user has projects besides the Inbox. Changes the project for
+         this one task; the default in Settings stays as it is. -->
+    <Spinner
+        android:id="@+id/project_picker"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:contentDescription="@string/capture_project"
+        android:minHeight="48dp"
+        android:visibility="gone" />
+</LinearLayout>

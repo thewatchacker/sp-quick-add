@@ -27,21 +27,33 @@ Updates install the same way, over the top, and keep your settings.
 - **Widget:** add the 1×1 **SP Quick Add** widget from your home screen's
   widget list. One tap opens the box already listening.
 
+- **Pin a project:** in Settings, tap **Pin** next to a project for an
+  **Add to <project>** icon on the home screen. It opens the box with that
+  project already chosen.
+
 Speak a task and the widget always start with voice, and Type a task never
 does, whatever the "Start with voice" setting says. The setting still
-decides whether a spoken task waits for **Add**.
+decides whether a spoken task waits for **Add**. A pinned project follows
+the setting.
 
 ## Sending tasks to a project
 
-Tasks go to the Inbox unless you choose **Another project** in Settings and
-enter that project's ID. Super Productivity doesn't show IDs anywhere in its
-interface, so here is where to find one:
+Tasks go to the project marked in Settings, the Inbox to start with. To use
+others, tap **Add a project** in Settings and give each a name (yours, used
+only in this app) and its ID. Once there is more than one, the add box shows
+a dropdown to change the project for that task, and **Pin** puts an
+**Add to <project>** icon on the home screen. Super Productivity doesn't let
+other apps read its project list on Android, which is why each project is
+added by hand.
+
+Super Productivity doesn't show IDs anywhere in its interface either, so here
+is where to find one:
 
 - **In a browser:** open the web app at
   [app.super-productivity.com](https://app.super-productivity.com) with your
   data synced, and click the project under **Projects** in the sidebar. The
-  address bar then ends in `#/project/<ID>/tasks`. The ID is the part between
-  `/project/` and `/tasks`.
+  address bar then ends in `#/project/<ID>/tasks`. Paste the **whole
+  address** into the ID field; the app takes the ID out of it.
 - **From the Local REST API**, if you already use it on the desktop app:
   `GET /projects` lists each project's `id` with its `title`. It needs the
   API's access token, so it won't open in a plain browser tab.
@@ -49,14 +61,15 @@ interface, so here is where to find one:
 Things that trip people up:
 
 - **It must be a project, not a tag.** If the address reads `#/tag/…`, you
-  opened a tag. Super Productivity can't put a task "in" a tag this way, and
-  it shows an error instead of adding the task.
+  opened a tag. Super Productivity can't put a task "in" a tag this way, so
+  the app refuses a tag's address and says so.
 - **Copy and paste the ID rather than retyping it.** IDs are case-sensitive,
   and a lowercase `l` and a capital `I` look the same in many fonts.
 - The ID is the same on every device you sync, so one found on a computer
   works on the phone.
-- If the project is later deleted, tasks stop arriving and Super Productivity
-  shows an error. Switch back to **Inbox**, or enter the new project's ID.
+- If the project is later deleted in Super Productivity, tasks sent to it stop
+  arriving and Super Productivity shows an error. Edit or remove it here.
+  Removing a project here greys out its pinned icons.
 
 ## How it works
 

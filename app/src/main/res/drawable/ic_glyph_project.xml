@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "Add to <project>" shortcut glyph: a folder with a plus cut out of it, drawn on a
+     24-unit grid and scaled 1.75 into the middle of the 108dp adaptive canvas, as the
+     other shortcut glyphs are. Original artwork. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:scaleX="1.75"
+        android:scaleY="1.75"
+        android:translateX="33"
+        android:translateY="33">
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:fillType="evenOdd"
+            android:pathData="M3,6 L10,6 L12,8 L21,8 L21,19 L3,19 Z M11,10.5 L13,10.5 L13,12.5 L15,12.5 L15,14.5 L13,14.5 L13,16.5 L11,16.5 L11,14.5 L9,14.5 L9,12.5 L11,12.5 Z" />
+    </group>
+</vector>
