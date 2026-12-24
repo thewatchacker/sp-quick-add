@@ -4,5 +4,5 @@
 <resources>
     <string name="app_name">SP Quick Add Debug</string>
     <string name="tile_label">Add task (Debug)</string>
-    <string name="widget_label">Speak a task (Debug)</string>
+    <string name="widget_label">Add a task (Debug)</string>
 </resources>

@@ -5,12 +5,15 @@ import android.app.AlertDialog
 import android.app.StatusBarManager
 import android.content.ComponentName
 import android.content.Intent
+import android.content.res.ColorStateList
 import android.graphics.drawable.Icon
 import android.os.Bundle
 import android.view.View
 import android.view.WindowInsets
 import android.widget.Button
 import android.widget.EditText
+import android.widget.GridLayout
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.RadioButton
 import android.widget.Switch
@@ -39,9 +42,21 @@ class SettingsActivity : Activity() {
             setOnCheckedChangeListener { _, checked -> settings.addAfterVoice = checked }
         }
 
+        findViewById<Switch>(R.id.voice_route_switch).apply {
+            isChecked = settings.voiceToProject
+            setOnCheckedChangeListener { _, checked -> settings.voiceToProject = checked }
+        }
+
+        // An app update can change how pinned icons look; launchers keep the old picture.
+        settings.projects.forEach { ProjectShortcuts.update(this, it) }
+
         projectList = findViewById(R.id.project_list)
         showProjects()
         findViewById<Button>(R.id.add_project).setOnClickListener { editProject(null) }
+
+        // So a tester can say which build they have: 0.3.0, or 0.3.0-debug.N for a preview.
+        findViewById<TextView>(R.id.about_version).text =
+            getString(R.string.about_version, packageManager.getPackageInfo(packageName, 0).versionName)
 
         findViewById<Button>(R.id.add_tile).setOnClickListener { requestTile() }
         findViewById<Button>(R.id.try_it).setOnClickListener {
@@ -59,6 +74,7 @@ class SettingsActivity : Activity() {
         findViewById<TextView>(R.id.status_voice).visibility = if (canListen) View.GONE else View.VISIBLE
         findViewById<Switch>(R.id.voice_switch).isEnabled = canListen
         findViewById<Switch>(R.id.auto_add_switch).isEnabled = canListen
+        findViewById<Switch>(R.id.voice_route_switch).isEnabled = canListen
     }
 
     /** One row per project: default marker and name, then Edit (not for the Inbox) and Pin. */
@@ -97,6 +113,8 @@ class SettingsActivity : Activity() {
             nameInput.setText(existing.name)
             idInput.setText(existing.id)
         }
+        var color = existing?.color ?: ProjectColor.APP
+        showColors(view.findViewById(R.id.project_colors), color) { color = it }
         val builder = AlertDialog.Builder(this)
             .setTitle(if (existing == null) R.string.add_project else R.string.edit_project)
             .setView(view)
@@ -116,11 +134,42 @@ class SettingsActivity : Activity() {
                 }
                 val others = settings.projects.filter { it.id != existing?.id }
                 if (others.any { it.id == id }) return@setOnClickListener idInput.refuse(R.string.project_id_taken)
-                saveProject(existing, Project(id, nameInput.text.toString().trim().ifEmpty { id }))
+                saveProject(existing, Project(id, nameInput.text.toString().trim().ifEmpty { id }, color))
                 dialog.dismiss()
             }
         }
         dialog.show()
+    }
+
+    /** One round swatch per color, the chosen one ticked. */
+    private fun showColors(grid: GridLayout, chosen: ProjectColor, onChoose: (ProjectColor) -> Unit) {
+        val density = resources.displayMetrics.density
+        val swatches = ProjectColor.entries.map { color ->
+            ImageView(this).apply {
+                setBackgroundResource(R.drawable.color_swatch)
+                backgroundTintList = ColorStateList.valueOf(getColor(color.shade))
+                scaleType = ImageView.ScaleType.CENTER
+                contentDescription = getString(color.label)
+                layoutParams = GridLayout.LayoutParams().apply {
+                    width = (48 * density).toInt()
+                    height = width
+                    val gap = (4 * density).toInt()
+                    setMargins(gap, gap, gap, gap)
+                }
+            }
+        }
+        fun mark(chosenColor: ProjectColor) = swatches.forEachIndexed { i, swatch ->
+            swatch.isSelected = ProjectColor.entries[i] == chosenColor
+            swatch.setImageResource(if (swatch.isSelected) R.drawable.ic_check else 0)
+        }
+        swatches.forEachIndexed { i, swatch ->
+            swatch.setOnClickListener {
+                mark(ProjectColor.entries[i])
+                onChoose(ProjectColor.entries[i])
+            }
+            grid.addView(swatch)
+        }
+        mark(chosen)
     }
 
     private fun EditText.refuse(message: Int) {
@@ -138,9 +187,11 @@ class SettingsActivity : Activity() {
         if (old != null && old.id != new.id) {
             ProjectShortcuts.disable(this, old.id) // icons for the old ID would now go nowhere
             if (wasDefault) settings.defaultProjectId = new.id
+            settings.moveWidgets(old.id, new.id) // widgets follow the project to its new ID
         }
         ProjectShortcuts.enable(this, new.id) // back under an ID it had before
         ProjectShortcuts.update(this, new)
+        QuickAddWidget.refreshAll(this) // widgets show a new name or color
         showProjects()
     }
 
@@ -148,11 +199,26 @@ class SettingsActivity : Activity() {
         if (settings.defaultProjectId == project.id) settings.defaultProjectId = TaskLink.INBOX_PROJECT_ID
         settings.projects = settings.projects.filter { it.id != project.id }
         ProjectShortcuts.disable(this, project.id)
+        QuickAddWidget.refreshAll(this) // its widgets fall back to the default project
         showProjects()
     }
 
+    /** Asks how the icon should start (unless there is no recognizer, so no choice), then pins it. */
     private fun pin(project: Project) {
-        if (!ProjectShortcuts.canPin(this) || !ProjectShortcuts.requestPin(this, project)) {
+        if (!ProjectShortcuts.canPin(this)) {
+            Toast.makeText(this, R.string.pin_unsupported, Toast.LENGTH_LONG).show()
+            return
+        }
+        if (!Device.canRecognizeSpeech(this)) return requestPin(project, CaptureStart.SETTING)
+        AlertDialog.Builder(this)
+            .setTitle(getString(R.string.pin_start_title, project.name))
+            .setItems(startChoiceLabels(this)) { _, which -> requestPin(project, CaptureStart.CHOICES[which]) }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
+    }
+
+    private fun requestPin(project: Project, choice: String) {
+        if (!ProjectShortcuts.requestPin(this, project, choice)) {
             Toast.makeText(this, R.string.pin_unsupported, Toast.LENGTH_LONG).show()
         }
     }

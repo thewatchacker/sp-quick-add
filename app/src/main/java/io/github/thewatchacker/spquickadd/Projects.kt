@@ -5,9 +5,9 @@ import java.net.URLEncoder
 
 /**
  * A place tasks can go: a Super Productivity project ID and the name the user gave it here.
- * The name lives only in this app; Super Productivity never sees it.
+ * The name and color live only in this app; Super Productivity never sees them.
  */
-data class Project(val id: String, val name: String) {
+data class Project(val id: String, val name: String, val color: ProjectColor = ProjectColor.APP) {
     val isInbox: Boolean get() = id == TaskLink.INBOX_PROJECT_ID
 }
 
@@ -34,20 +34,25 @@ object Projects {
 
     /**
      * One line per project, ID and name separated by a tab, each percent-encoded so a tab
-     * or line break typed into a name cannot break the format.
+     * or line break typed into a name cannot break the format. A color other than the
+     * default adds a third field; lists saved before colors existed have none.
      */
     fun encode(userProjects: List<Project>): String =
-        userProjects.filterNot { it.isInbox }.joinToString("\n") { "${enc(it.id)}\t${enc(it.name)}" }
+        userProjects.filterNot { it.isInbox }.joinToString("\n") {
+            val color = if (it.color == ProjectColor.APP) "" else "\t${it.color.key}"
+            "${enc(it.id)}\t${enc(it.name)}$color"
+        }
 
     /** Reads [encode]'s format; a damaged line is skipped rather than failing the list. */
     fun decode(stored: String?): List<Project> {
         if (stored.isNullOrBlank()) return emptyList()
         return stored.lines().mapNotNull { line ->
             val parts = line.split('\t')
-            if (parts.size != 2) return@mapNotNull null
+            if (parts.size !in 2..3) return@mapNotNull null
             val id = dec(parts[0])?.trim().orEmpty()
             val name = dec(parts[1])?.trim().orEmpty()
-            if (id.isEmpty() || id == TaskLink.INBOX_PROJECT_ID) null else Project(id, name.ifEmpty { id })
+            if (id.isEmpty() || id == TaskLink.INBOX_PROJECT_ID) null
+            else Project(id, name.ifEmpty { id }, ProjectColor.of(parts.getOrNull(2)))
         }.distinctBy { it.id }
     }
 

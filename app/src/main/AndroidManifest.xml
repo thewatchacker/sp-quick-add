@@ -61,6 +61,19 @@
             </intent-filter>
         </service>
 
+        <!-- Which project a widget sends to, asked when it is placed. Exported because the
+             home screen opens it; it only ever changes that widget's project. -->
+        <activity
+            android:name=".WidgetSetupActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.SpQuickAdd.Capture">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
+
         <!-- The 1x1 home-screen widget. Exported only because the home screen delivers
              widget updates by broadcast; it carries no data and opens only this app. -->
         <receiver

@@ -22,7 +22,9 @@ import android.widget.Toast
  * speech recognizer opens straight away and what it hears lands in the box, so it can be
  * corrected before it is sent, unless "add as soon as I stop speaking" is on, which sends
  * it unchecked. With projects besides the Inbox, a dropdown picks where this one task
- * goes; it starts on the project a home-screen shortcut asked for, or else the default.
+ * goes; it starts on the project a home-screen shortcut or widget asked for, or else the
+ * default. With "send to a project by voice" on, a first spoken "project <name> …" switches
+ * it to that project (VoiceRoute) before anything is sent.
  * Sending hands the link to Super Productivity and closes.
  */
 class CaptureActivity : Activity() {
@@ -31,6 +33,7 @@ class CaptureActivity : Activity() {
     private lateinit var dialog: AlertDialog
     private lateinit var projects: List<Project>
     private lateinit var project: Project
+    private var picker: Spinner? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -87,6 +90,7 @@ class CaptureActivity : Activity() {
 
     private fun setUpPicker(picker: Spinner) {
         if (projects.size < 2) return // only the Inbox: the box stays as it always was
+        this.picker = picker
         picker.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, projects.map { it.name })
             .apply { setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item) }
         picker.setSelection(projects.indexOf(project))
@@ -99,6 +103,12 @@ class CaptureActivity : Activity() {
             override fun onNothingSelected(parent: AdapterView<*>) = Unit
         }
         picker.visibility = View.VISIBLE
+    }
+
+    private fun choose(chosen: Project) {
+        project = chosen
+        dialog.setTitle(title(chosen))
+        picker?.setSelection(projects.indexOf(chosen))
     }
 
     private fun listen() {
@@ -118,16 +128,23 @@ class CaptureActivity : Activity() {
         if (requestCode != REQUEST_SPEECH || resultCode != RESULT_OK) return
         val heard = data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)?.firstOrNull()?.trim()
         if (heard.isNullOrEmpty()) return
+        val settings = Settings(this)
         // Speaking again adds to what is already there rather than replacing it.
         val current = input.text.toString().trimEnd()
-        val text = if (current.isEmpty()) heard.replaceFirstChar { it.titlecase() } else "$current $heard"
+        // Only the first thing said can name a project, so adding to a title never moves it.
+        val route = if (current.isEmpty() && settings.voiceToProject) VoiceRoute.match(heard, projects) else null
+        route?.let { choose(it.project) }
+        val words = route?.rest ?: heard
+        if (words.isEmpty()) return // "project shopping" alone: the project is chosen, the task still to say
+        val text = if (current.isEmpty()) words.replaceFirstChar { it.titlecase() } else "$current $words"
         input.setText(text)
         input.setSelection(text.length)
         // An empty or cancelled recognition returned above, so this never sends nothing.
-        if (Settings(this).addAfterVoice) send()
+        // A voice-chosen project is named on the way out, so a misheard one shows at once.
+        if (settings.addAfterVoice) send(announce = route != null)
     }
 
-    private fun send() {
+    private fun send(announce: Boolean = false) {
         val link = TaskLink.build(input.text.toString(), project.id)
         if (link == null) {
             input.error = getString(R.string.capture_empty)
@@ -140,6 +157,7 @@ class CaptureActivity : Activity() {
             Toast.makeText(this, R.string.sp_missing, Toast.LENGTH_LONG).show()
             return
         }
+        if (announce) Toast.makeText(this, getString(R.string.voice_route_added, project.name), Toast.LENGTH_SHORT).show()
         dialog.dismiss() // finishes the activity
     }
 

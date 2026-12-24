@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The face of a widget that always types: a pencil, drawn over
+     ic_widget_circle, with the app's logo at the bottom right. Launchers put that logo on shortcuts
+     but not on widgets, so it is drawn here to match. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <group
+        android:scaleX="0.95"
+        android:scaleY="0.95"
+        android:translateX="11.6"
+        android:translateY="10.1">
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M4,20 L4,16.5 L14.5,6 L18,9.5 L7.5,20 Z" />
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M15.9,4.6 L17.3,3.2 A1,1 0 0 1 18.7,3.2 L20.8,5.3 A1,1 0 0 1 20.8,6.7 L19.4,8.1 Z" />
+    </group>
+    <!-- A faint ring keeps the logo's circle distinct from the one behind it. -->
+    <path
+        android:fillColor="#4D000000"
+        android:pathData="M38.5,29 A9.5,9.5 0 1 1 38.5,48 A9.5,9.5 0 1 1 38.5,29 Z" />
+    <path
+        android:fillColor="@color/ic_launcher_background"
+        android:pathData="M38.5,29.8 A8.7,8.7 0 1 1 38.5,47.2 A8.7,8.7 0 1 1 38.5,29.8 Z" />
+    <group
+        android:scaleX="0.165"
+        android:scaleY="0.165"
+        android:translateX="32.89"
+        android:translateY="34.38">
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:fillType="evenOdd"
+            android:pathData="M8,0 H60 A8,8 0 0 1 68,8 V36 A8,8 0 0 1 60,44 H28 L14,56 V44 H8 A8,8 0 0 1 0,36 V8 A8,8 0 0 1 8,0 Z M30,9.5 H38 V18 H46.5 V26 H38 V34.5 H30 V26 H21.5 V18 H30 Z" />
+    </group>
+</vector>

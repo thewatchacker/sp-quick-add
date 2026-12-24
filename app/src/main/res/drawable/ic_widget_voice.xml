@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The face of a widget that always listens: a microphone, drawn over
+     ic_widget_circle, with the app's logo at the bottom right. Launchers put that logo on shortcuts
+     but not on widgets, so it is drawn here to match. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <group
+        android:scaleX="0.95"
+        android:scaleY="0.95"
+        android:translateX="11.6"
+        android:translateY="10.1">
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M12,2.5 A3.5,3.5 0 0 1 15.5,6 V11 A3.5,3.5 0 0 1 8.5,11 V6 A3.5,3.5 0 0 1 12,2.5 Z" />
+        <path
+            android:pathData="M6,11 A6,6 0 0 0 18,11 M12,17 V21 M8.5,21 H15.5"
+            android:strokeWidth="2"
+            android:strokeColor="#FFFFFFFF"
+            android:strokeLineCap="round" />
+    </group>
+    <!-- A faint ring keeps the logo's circle distinct from the one behind it. -->
+    <path
+        android:fillColor="#4D000000"
+        android:pathData="M38.5,29 A9.5,9.5 0 1 1 38.5,48 A9.5,9.5 0 1 1 38.5,29 Z" />
+    <path
+        android:fillColor="@color/ic_launcher_background"
+        android:pathData="M38.5,29.8 A8.7,8.7 0 1 1 38.5,47.2 A8.7,8.7 0 1 1 38.5,29.8 Z" />
+    <group
+        android:scaleX="0.165"
+        android:scaleY="0.165"
+        android:translateX="32.89"
+        android:translateY="34.38">
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:fillType="evenOdd"
+            android:pathData="M8,0 H60 A8,8 0 0 1 68,8 V36 A8,8 0 0 1 60,44 H28 L14,56 V44 H8 A8,8 0 0 1 0,36 V8 A8,8 0 0 1 8,0 Z M30,9.5 H38 V18 H46.5 V26 H38 V34.5 H30 V26 H21.5 V18 H30 Z" />
+    </group>
+</vector>

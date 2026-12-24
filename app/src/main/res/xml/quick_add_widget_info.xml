@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- One cell, not resizable, never refreshed: it is a button, not a display. -->
+<!-- One cell, not resizable, never refreshed: it is a button, not a display. Placing it
+     asks which project it sends to; its long-press menu can change that later. -->
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:configure="io.github.thewatchacker.spquickadd.WidgetSetupActivity"
     android:description="@string/widget_description"
     android:initialLayout="@layout/widget_quick_add"
     android:minWidth="40dp"
@@ -10,4 +12,5 @@
     android:targetCellWidth="1"
     android:targetCellHeight="1"
     android:updatePeriodMillis="0"
-    android:widgetCategory="home_screen" />
+    android:widgetCategory="home_screen"
+    android:widgetFeatures="reconfigurable" />

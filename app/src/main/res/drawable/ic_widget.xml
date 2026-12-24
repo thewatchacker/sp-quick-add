@@ -1,20 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The widget's face: a blue circle with the launcher icon's speech bubble, the same
-     68 x 56 shape scaled to 28 wide and centred. The plus is a hole, so the blue shows
-     through it. -->
+<!-- The face of a widget that follows "Start with voice": a plus, drawn over
+     ic_widget_circle, with the app's logo at the bottom right. Launchers put that logo on shortcuts
+     but not on widgets, so it is drawn here to match. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="48dp"
     android:height="48dp"
     android:viewportWidth="48"
     android:viewportHeight="48">
+    <group
+        android:scaleX="0.95"
+        android:scaleY="0.95"
+        android:translateX="11.6"
+        android:translateY="10.1">
+        <path
+            android:pathData="M12,4 V20 M4,12 H20"
+            android:strokeWidth="3.4"
+            android:strokeColor="#FFFFFFFF"
+            android:strokeLineCap="round" />
+    </group>
+    <!-- A faint ring keeps the logo's circle distinct from the one behind it. -->
+    <path
+        android:fillColor="#4D000000"
+        android:pathData="M38.5,29 A9.5,9.5 0 1 1 38.5,48 A9.5,9.5 0 1 1 38.5,29 Z" />
     <path
         android:fillColor="@color/ic_launcher_background"
-        android:pathData="M24,0 A24,24 0 1 1 24,48 A24,24 0 1 1 24,0 Z" />
+        android:pathData="M38.5,29.8 A8.7,8.7 0 1 1 38.5,47.2 A8.7,8.7 0 1 1 38.5,29.8 Z" />
     <group
-        android:scaleX="0.41176471"
-        android:scaleY="0.41176471"
-        android:translateX="10"
-        android:translateY="12.470588">
+        android:scaleX="0.165"
+        android:scaleY="0.165"
+        android:translateX="32.89"
+        android:translateY="34.38">
         <path
             android:fillColor="#FFFFFFFF"
             android:fillType="evenOdd"

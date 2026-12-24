@@ -1,16 +1,51 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The widget: the app's speech bubble on a blue circle, the whole cell one button. -->
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- The widget: one round button (a circle in the project's color with ic_widget
+     or a variant on it), the whole cell tappable.
+     A widget set to a project shows the project's name under the circle, clear of the logo
+     in its corner. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/widget_button"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:contentDescription="@string/widget_label"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
     android:padding="4dp">
 
-    <ImageView
+    <FrameLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_gravity="center"
-        android:contentDescription="@string/widget_label"
-        android:scaleType="fitCenter"
-        android:src="@drawable/ic_widget" />
-</FrameLayout>
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <ImageView
+            android:id="@+id/widget_circle"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:importantForAccessibility="no"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_widget_circle" />
+
+        <ImageView
+            android:id="@+id/widget_icon"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:importantForAccessibility="no"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_widget" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/widget_project"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:background="@drawable/widget_label_background"
+        android:ellipsize="end"
+        android:importantForAccessibility="no"
+        android:maxLines="1"
+        android:paddingHorizontal="6dp"
+        android:paddingVertical="1dp"
+        android:textColor="#FFFFFF"
+        android:textSize="11sp"
+        android:visibility="gone" />
+</LinearLayout>

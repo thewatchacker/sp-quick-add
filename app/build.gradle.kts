@@ -5,6 +5,11 @@ plugins {
     id("org.jetbrains.kotlin.android")
 }
 
+// The public preview number of the travel copy (record D18), shown as 0.3.0-debug.N.
+// Raise it for each preview build handed to anyone.
+val travelPreview = 6
+val releaseCode = 3
+
 android {
     namespace = "io.github.thewatchacker.spquickadd"
     compileSdk = 36
@@ -13,7 +18,7 @@ android {
         applicationId = "io.github.thewatchacker.spquickadd"
         minSdk = 34
         targetSdk = 36
-        versionCode = 3
+        versionCode = releaseCode
         versionName = "0.3.0"
     }
 
@@ -55,7 +60,10 @@ android {
             initWith(getByName("debug"))
             isDebuggable = false
             applicationIdSuffix = ".debug"
-            versionNameSuffix = "-debug"
+            // Each preview gets the next number, so testers can tell builds apart (shown
+            // under About). Its version code rises with it (below), since a phone may not
+            // replace an app with one of the same code.
+            versionNameSuffix = "-debug.$travelPreview"
             if (travelKey != null) signingConfig = signingConfigs.getByName("travel")
         }
         release {
@@ -78,6 +86,16 @@ android {
     dependenciesInfo {
         includeInApk = false
         includeInBundle = false
+    }
+}
+
+// The travel copy is a separate app, so its version codes needn't match the release's:
+// release code x 100 + preview number (0.3.0-debug.6 is 306), always rising.
+androidComponents {
+    onVariants(selector().withBuildType("travel")) { variant ->
+        variant.outputs.forEach { output ->
+            output.versionCode.set(releaseCode * 100 + travelPreview)
+        }
     }
 }
 

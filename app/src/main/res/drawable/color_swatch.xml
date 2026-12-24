@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One choice of project color, tinted by SettingsActivity; the tick marks the chosen one. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
+    <size android:width="40dp" android:height="40dp" />
+    <solid android:color="#FFFFFFFF" />
+</shape>

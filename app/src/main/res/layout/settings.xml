@@ -90,6 +90,21 @@
             android:textAppearance="?android:attr/textAppearanceSmall" />
 
         <Switch
+            android:id="@+id/voice_route_switch"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:minHeight="48dp"
+            android:text="@string/voice_route_switch"
+            android:textAppearance="?android:attr/textAppearanceMedium" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/voice_route_switch_summary"
+            android:textAppearance="?android:attr/textAppearanceSmall" />
+
+        <Switch
             android:id="@+id/auto_add_switch"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -107,6 +122,13 @@
         <TextView
             style="@style/SectionHeading"
             android:text="@string/section_about" />
+
+        <TextView
+            android:id="@+id/about_version"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="4dp"
+            android:textAppearance="?android:attr/textAppearanceSmall" />
 
         <TextView
             android:layout_width="match_parent"

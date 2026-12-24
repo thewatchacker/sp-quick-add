@@ -25,24 +25,40 @@ Updates install the same way, over the top, and keep your settings.
 - **Long-press the app icon** for **Speak a task**, **Type a task** and
   **Settings**. Drag any of them onto the home screen for a one-tap icon.
 - **Widget:** add the 1×1 **SP Quick Add** widget from your home screen's
-  widget list. One tap opens the box already listening.
+  widget list. Placing it asks where it sends tasks and how it starts; a
+  widget set to a project shows the project's name. Add several for several
+  projects. Long-press a widget to change it, where your home screen offers
+  that.
+- **Pin a project:** in Settings, tap **Pin** next to a project and choose
+  how the icon starts. The icon is labelled with the project's name and
+  opens the box with that project already chosen.
 
-- **Pin a project:** in Settings, tap **Pin** next to a project for an
-  **Add to <project>** icon on the home screen. It opens the box with that
-  project already chosen.
+The picture on a pinned icon or widget says what it does: a microphone always
+listens, a pencil always opens the keyboard, and a plus follows **Start with
+voice**. The small logo in the corner is SP Quick Add's; most launchers add
+it to shortcuts themselves.
 
-Speak a task and the widget always start with voice, and Type a task never
-does, whatever the "Start with voice" setting says. The setting still
-decides whether a spoken task waits for **Add**. A pinned project follows
-the setting.
+Give a project a color when you add or edit it, and all its pinned icons and
+widgets use it, so you can tell projects apart at a glance. The default is
+the app's blue.
+
+Every way in answers two questions: which project, and whether to start
+listening. Out of the box, everything uses your settings: your default
+project (the Inbox to start with) and **Start with voice**. When you pin a
+project or place a widget, you can fix either answer for that one icon.
+**Speak a task** and **Type a task** in the long-press menu are ready-made:
+always voice, always typing. Whichever way you came in, saying "project"
+and a project's name sends the task there, if that setting is on, and
+**Add spoken tasks without confirming** decides whether a spoken task waits
+for **Add**. Widgets placed before 0.3.0 keep always listening.
 
 ## Sending tasks to a project
 
 Tasks go to the project marked in Settings, the Inbox to start with. To use
 others, tap **Add a project** in Settings and give each a name (yours, used
 only in this app) and its ID. Once there is more than one, the add box shows
-a dropdown to change the project for that task, and **Pin** puts an
-**Add to <project>** icon on the home screen. Super Productivity doesn't let
+a dropdown to change the project for that task, and **Pin** puts an icon for
+that project on the home screen. Super Productivity doesn't let
 other apps read its project list on Android, which is why each project is
 added by hand.
 
@@ -70,6 +86,19 @@ Things that trip people up:
 - If the project is later deleted in Super Productivity, tasks sent to it stop
   arriving and Super Productivity shows an error. Edit or remove it here.
   Removing a project here greys out its pinned icons.
+
+### Choosing the project by voice
+
+Turn on **Send to a project by voice** in Settings. Then start what you say
+with the word "project" and a project's name: "project shopping, milk" adds
+"Milk" to Shopping. Capitals, accents and the recognizer's punctuation don't
+matter, and when names overlap ("Home" and "Home repair") the longer one
+wins. Anything that doesn't start that way goes to the chosen project
+exactly as you said it, so a task that merely begins with a project's name
+is never moved. With **Add spoken tasks without confirming** on, the task is
+sent straight away and a message names the project; otherwise the dropdown
+switches and you tap **Add**. Only the first thing you say can choose the
+project; speaking again adds to the title.
 
 ## How it works
 

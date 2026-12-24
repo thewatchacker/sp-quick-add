@@ -22,6 +22,24 @@ class ProjectsTest {
     }
 
     @Test
+    fun everyColorSurvives() {
+        for (color in ProjectColor.entries) {
+            val list = listOf(shopping.copy(color = color), work)
+            assertEquals(list, Projects.decode(Projects.encode(list)))
+        }
+    }
+
+    @Test
+    fun aListSavedBeforeColorsHasTheDefault() {
+        assertEquals(listOf(shopping, work), Projects.decode("abc123\tShopping\nXh7mR2kq9VbN4tYc1LpZs\tWork"))
+    }
+
+    @Test
+    fun anUnknownColorKeepsTheProject() {
+        assertEquals(listOf(shopping), Projects.decode("abc123\tShopping\tmauve"))
+    }
+
+    @Test
     fun theInboxIsNeverStored() {
         assertEquals("", Projects.encode(listOf(Projects.INBOX)))
         assertEquals(emptyList<Project>(), Projects.decode("INBOX_PROJECT\tInbox"))
