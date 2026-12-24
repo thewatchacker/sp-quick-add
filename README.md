@@ -88,10 +88,12 @@ is where to find one:
 
 Things that trip people up:
 
-- **Use a browser, not the installed website.** Your browser may offer to
-  install app.super-productivity.com as an app. That copy has no address bar,
-  so there is nothing to copy; neither has the Android app. If the link opens
-  one of them, type the address into your browser, or use a computer.
+- **Use a browser, not the installed website.** Your browser may have offered
+  to install app.super-productivity.com as an app. If you did, the link in
+  **Add a project** opens that copy, which has no address bar to copy from.
+  Type app.super-productivity.com into your browser instead, uninstall the
+  copy, or use a computer. The Super Productivity Android app has no address
+  bar either.
 - **It must be a project, not a tag.** If the address reads `#/tag/…`, you
   opened a tag. Super Productivity can't put a task "in" a tag this way, so
   the app refuses a tag's address and says so.
