@@ -7,7 +7,7 @@ plugins {
 
 // The public preview number of the travel copy (record D18), shown as 0.3.0-debug.N.
 // Raise it for each preview build handed to anyone.
-val travelPreview = 7
+val travelPreview = 8
 val releaseCode = 3
 
 android {
@@ -90,7 +90,7 @@ android {
 }
 
 // The travel copy is a separate app, so its version codes needn't match the release's:
-// release code x 100 + preview number (0.3.0-debug.7 is 307), always rising.
+// release code x 100 + preview number (0.3.0-debug.8 is 308), always rising.
 androidComponents {
     onVariants(selector().withBuildType("travel")) { variant ->
         variant.outputs.forEach { output ->

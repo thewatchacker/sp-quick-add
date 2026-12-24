@@ -66,8 +66,8 @@ for **Add**. Widgets placed before 0.3.0 keep always listening.
 ## Sending tasks to a project
 
 Tasks go to the default project, the Inbox to start with; tap another in
-Settings to make it the default. To use others, tap **Add a project** in Settings and give each a name (yours, used
-only in this app) and its ID. Once there is more than one, the add box shows
+Settings to make it the default. To use others, tap **Add a project** in
+Settings and give each a name (yours, used only in this app) and its ID. Once there is more than one, the add box shows
 a dropdown to change the project for that task, and **Pin** puts an icon for
 that project on the home screen. Super Productivity doesn't let
 other apps read its project list on Android, which is why each project is
@@ -76,17 +76,22 @@ added by hand.
 Super Productivity doesn't show IDs anywhere in its interface either, so here
 is where to find one:
 
-- **In a browser:** open the web app at
-  [app.super-productivity.com](https://app.super-productivity.com) with your
-  data synced, and click the project under **Projects** in the sidebar. The
-  address bar then ends in `#/project/<ID>/tasks`. Paste the **whole
-  address** into the ID field; the app takes the ID out of it.
+- **In a browser:** open
+  [app.super-productivity.com](https://app.super-productivity.com). It keeps
+  its own data, so if your projects aren't there, set up sync in it first.
+  Open the project under **Projects** in the sidebar. The address bar then
+  ends in `#/project/<ID>/tasks`. Paste the **whole address** into the ID
+  field; the app takes the ID out of it.
 - **From the Local REST API**, if you already use it on the desktop app:
   `GET /projects` lists each project's `id` with its `title`. It needs the
   API's access token, so it won't open in a plain browser tab.
 
 Things that trip people up:
 
+- **Use a browser, not the installed website.** Your browser may offer to
+  install app.super-productivity.com as an app. That copy has no address bar,
+  so there is nothing to copy; neither has the Android app. If the link opens
+  one of them, type the address into your browser, or use a computer.
 - **It must be a project, not a tag.** If the address reads `#/tag/…`, you
   opened a tag. Super Productivity can't put a task "in" a tag this way, so
   the app refuses a tag's address and says so.

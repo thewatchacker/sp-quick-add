@@ -109,9 +109,16 @@ class SettingsActivity : Activity() {
         val view = layoutInflater.inflate(R.layout.project_edit, null)
         val nameInput = view.findViewById<EditText>(R.id.project_name)
         val idInput = view.findViewById<EditText>(R.id.project_id)
-        if (existing != null) {
+        val help = view.findViewById<TextView>(R.id.project_id_help)
+        if (existing == null) {
+            help.showLinks(
+                R.string.project_id_help,
+                mapOf("app" to R.string.project_site_url, "help" to R.string.project_help_url),
+            )
+        } else {
             nameInput.setText(existing.name)
             idInput.setText(existing.id)
+            help.visibility = View.GONE // the ID is already there
         }
         var color = existing?.color ?: ProjectColor.APP
         showColors(view.findViewById(R.id.project_colors), color) { color = it }

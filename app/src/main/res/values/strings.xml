@@ -44,7 +44,10 @@
     <string name="project_pin_for">Pin %1$s to the home screen</string>
     <string name="project_name_hint">Name</string>
     <string name="project_id_hint">Project ID or address</string>
-    <string name="project_id_help">Super Productivity doesn\'t show project IDs. Open the project in the web app and paste the whole address here. More help: https://github.com/thewatchacker/sp-quick-add#sending-tasks-to-a-project</string>
+    <!-- Each annotation becomes a link (HelpLinks.kt): "app" to project_site_url, "help" to project_help_url. -->
+    <string name="project_id_help">Open the project in <annotation link="app">Super Productivity in your browser</annotation>, copy the address from the address bar, and paste it here. If your projects aren\'t there, turn on sync first. <annotation link="help">More help</annotation></string>
+    <string name="project_site_url" translatable="false">https://app.super-productivity.com</string>
+    <string name="project_help_url" translatable="false">https://github.com/thewatchacker/sp-quick-add#sending-tasks-to-a-project</string>
     <string name="project_color">Color on the home screen</string>
     <string name="color_app">Default</string>
     <string name="color_olive">Olive</string>
