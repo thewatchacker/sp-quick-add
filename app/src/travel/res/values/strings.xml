@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- The travel copy's names, so its icon, tile and widget can't be mistaken for the
-     real app's. Everything else comes from src/main. -->
+     real app's, and its help link, which opens the preview's README: the main page
+     describes the regular release. Everything else comes from src/main. -->
 <resources>
     <string name="app_name">SP Quick Add Debug</string>
     <string name="tile_label">Add task (Debug)</string>
     <string name="widget_label">Add a task (Debug)</string>
+    <string name="project_id_help">Super Productivity doesn\'t show project IDs. Open the project in the web app and paste the whole address here. More help: https://github.com/thewatchacker/sp-quick-add/blob/claude/charming-edison-w1fydo/README.md#sending-tasks-to-a-project</string>
 </resources>

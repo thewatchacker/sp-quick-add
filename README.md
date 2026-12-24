@@ -1,5 +1,15 @@
 # SP Quick Add
 
+> **This page describes the 0.3.0 preview.** For the regular app, see the
+> [main page](https://github.com/thewatchacker/sp-quick-add).
+>
+> The preview installs as a separate app, **SP Quick Add Debug** (orange icon),
+> next to the regular one, and doesn't share its settings. To get it, open
+> [Releases](https://github.com/thewatchacker/sp-quick-add/releases), find the
+> newest one marked **Pre-release**, and download its `.apk` file instead of the
+> one in step 2 below. Where this page says SP Quick Add, look for SP Quick
+> Add Debug.
+
 An unofficial Android companion for [Super Productivity](https://github.com/super-productivity/super-productivity):
 a Quick Settings tile that adds a task to your Inbox from anywhere, optionally by voice.
 
@@ -14,8 +24,9 @@ used with its maintainer's okay.
 1. Install [Super Productivity](https://github.com/super-productivity/super-productivity)
    on the phone (Play Store or F-Droid build).
 2. Download `sp-quick-add-<version>.apk` from this repository's
-   [Releases](../../releases) page and open it. Android asks once to allow
-   installs from your browser or file manager.
+   [Releases](https://github.com/thewatchacker/sp-quick-add/releases) page and
+   open it. Android asks once to allow installs from your browser or file
+   manager.
 3. Open **SP Quick Add** and tap **Add tile to Quick Settings**.
 
 Updates install the same way, over the top, and keep your settings.
@@ -54,8 +65,8 @@ for **Add**. Widgets placed before 0.3.0 keep always listening.
 
 ## Sending tasks to a project
 
-Tasks go to the project marked in Settings, the Inbox to start with. To use
-others, tap **Add a project** in Settings and give each a name (yours, used
+Tasks go to the default project, the Inbox to start with; tap another in
+Settings to make it the default. To use others, tap **Add a project** in Settings and give each a name (yours, used
 only in this app) and its ID. Once there is more than one, the add box shows
 a dropdown to change the project for that task, and **Pin** puts an icon for
 that project on the home screen. Super Productivity doesn't let

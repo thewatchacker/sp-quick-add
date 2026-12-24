@@ -34,7 +34,8 @@
     <string name="voice_route_added">Added to %1$s</string>
 
     <string name="section_projects">Projects</string>
-    <string name="projects_summary">Tasks go to the marked project. Add your others to choose one in the add box, or pin one to the home screen. Super Productivity can\'t share its project list, so each is added here once.</string>
+    <string name="projects_summary">Add your projects here, then choose one in the add box or pin one to your home screen. New tasks go to the default project unless you choose another. Tap a project to make it the default.</string>
+    <string name="project_default">%1$s (default)</string>
     <string name="add_project">Add a project</string>
     <string name="edit_project">Edit project</string>
     <string name="project_edit">Edit</string>

@@ -84,8 +84,8 @@ class SettingsActivity : Activity() {
         for (project in settings.projects) {
             val row = layoutInflater.inflate(R.layout.project_row, projectList, false)
             row.findViewById<RadioButton>(R.id.project_default).apply {
-                text = project.name
                 isChecked = project.id == defaultId
+                text = if (isChecked) getString(R.string.project_default, project.name) else project.name
                 setOnClickListener {
                     settings.defaultProjectId = project.id
                     showProjects()
