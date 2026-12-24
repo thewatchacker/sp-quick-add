@@ -9,6 +9,9 @@ Super Productivity opens with the task created.
 Not affiliated with or endorsed by the Super Productivity project; the name is
 used with its maintainer's okay.
 
+Want to try what's coming in 0.3.0? See
+[the preview](https://github.com/thewatchacker/sp-quick-add/blob/claude/charming-edison-w1fydo/README.md).
+
 ## Install
 
 1. Install [Super Productivity](https://github.com/super-productivity/super-productivity)
